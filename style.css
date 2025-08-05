@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.container {
+    text-align: center;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.typing-text {
+    font-size: 3rem;
+    color: #2d5a27;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3rem;
+    line-height: 1.2;
+    text-align: center;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 1rem;
+}
+
+/* Mobile text sizing */
+@media (max-width: 768px) {
+    .typing-text {
+        font-size: 2rem;
+        min-height: 150px;
+        margin-bottom: 2rem;
+        padding: 0 1.5rem;
+    }
+    
+    .container {
+        padding: 1rem;
+    }
+    
+    .spotify-player {
+        top: 15px;
+        right: 15px;
+    }
+    
+    .spotify-embed {
+        width: calc(100vw - 20px);
+        right: 10px;
+        top: 60px;
+        z-index: 1001;
+        left: auto;
+        transform: translateX(0);
+    }
+    
+    .spotify-embed iframe {
+        width: 100%;
+        height: 152px;
+    }
+}
+
+@media (max-width: 480px) {
+    .typing-text {
+        font-size: 1.5rem;
+        min-height: 120px;
+        line-height: 1.3;
+    }
+    
+    .spotify-player {
+        top: 10px;
+        right: 10px;
+    }
+    
+    .spotify-embed {
+        width: calc(100vw - 20px);
+        right: 10px;
+        top: 55px;
+    }
+    
+    .spotify-embed iframe {
+        width: 100%;
+        height: 152px;
+    }
+}
+
+.normal {
+    color: #2d5a27;
+    font-style: normal;
+}
+
+.italic-dull {
+    color: #7a8471;
+    font-style: italic;
+}
+
+.cursor {
+    display: inline-block;
+    background-color: #2d5a27;
+    margin-left: 3px;
+    width: 3px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.rsvp-form {
+    transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(0);
+}
+
+.rsvp-form.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+.final-text {
+    font-size: 2.5rem;
+    color: #2d5a27;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+}
+
+.button-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.yes-btn, .no-btn {
+    padding: 1.2rem 3rem;
+    font-size: 1.5rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 120px;
+    font-weight: 500;
+}
+
+.yes-btn {
+    background: #2d5a27;
+    color: white;
+    border: none;
+}
+
+.yes-btn:hover {
+    background: #4a7c59;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(45, 90, 39, 0.3);
+}
+
+.yes-btn:active {
+    background: #1e3a1a;
+    transform: translateY(-1px);
+}
+
+.no-btn {
+    background: transparent;
+    color: #2d5a27;
+    border: 2px solid #2d5a27;
+}
+
+.no-btn:hover {
+    border-color: #4a7c59;
+    color: #4a7c59;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(45, 90, 39, 0.15);
+}
+
+.no-btn:active {
+    border-color: #1e3a1a;
+    color: #1e3a1a;
+    transform: translateY(-1px);
+}
+
+button {
+    background: #2d5a27;
+    color: white;
+    border: none;
+    padding: 1.2rem 2.5rem;
+    font-size: 1.3rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover {
+    background: #4a7c59;
+    transform: translateY(-2px);
+}
+
+button:active {
+    background: #1e3a1a;
+    transform: translateY(0);
+}
+
+.spotify-player {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.music-btn {
+    background: #1db954;
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-size: 0.9rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 4px 15px rgba(29, 185, 84, 0.3);
+}
+
+.music-btn:hover {
+    background: #1ed760;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(29, 185, 84, 0.4);
+}
+
+.music-btn:active {
+    background: #1aa34a;
+    transform: translateY(0);
+}
+
+.music-btn.active {
+    background: #1ed760;
+    box-shadow: 0 4px 15px rgba(30, 215, 96, 0.4);
+}
+
+.spotify-embed {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    padding: 10px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.spotify-embed.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+}
+
+/* Desktop: Always show Spotify */
+@media (min-width: 769px) {
+    .music-btn {
+        display: none;
+    }
+    
+    .spotify-embed {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important;
+    }
+}
+
+/* Mobile: Show toggle button and hide Spotify by default */
+@media (max-width: 768px) {
+    .music-btn {
+        display: flex;
+    }
+    
+    .spotify-embed.hidden {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+    }
+}
+
+.spotify-embed iframe {
+    border-radius: 8px;
+}
+
